@@ -80,9 +80,11 @@ The intent builders used by a module are detected automatically during the build
 ### What's new in DH3 ?
 
 Briefly:
+* DH3 fully supports modularization. It was the main motivation for the version 3, and it requested quite a few changes. We don't have a migration guide yet.
 * navigation models have changed and are mandatory, they need a single annotation: `@DartModel`.
 * navigation models must follow a naming convention
 * they must be placed in a different source set in: `src/navigation/main/java`
 * DH3 offers a gradle plugin. DH3 uses a lot of annotation processing internally, configurations, source sets, artifacts, custom tasks. Do not set it up manually unless you know gradle well.
 * annotations have changed, the new model is simpler.
 * DH3 classes have been repackaged. Though, unfortunately, we couldn't rename the groupId of the library, and gradle doesn't let you use DH2 and DH3 simultaneously.
+
