@@ -4,7 +4,7 @@ Dart and Henson is a an Android Library that structures the navigation layer of 
 
 It is composed of 2 components: Dart and Henson. Both of them use annotated classes that describe the parameters (extras of the intent) of a target activity. DH3 is not easy to setup manually, and we strongly encourage to use the gradle henson-plugin that we provide to use it. See the samples for more details.
 
-### Navigation models
+## Navigation models
 
 A navigation model class is a simple pojo with annotated non private fields. The fields describe an extra passed to the target of an intent:
 ```java
