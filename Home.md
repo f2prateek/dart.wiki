@@ -24,7 +24,7 @@ Note that in DH3, navigation models:
 * must follow a naming convention: they should have the same fully qualified name as the activity or service they describe the navigation of, plus the suffix: `NavigationModel`. (e.g.: `com.foo.wooper.app.MyActivityNavigationModel`).
 * must be placed in the navigation source set: in `src/navigation/main/java`.
 
-### Dart
+## Dart
 
 The historical first component of the library is used to map intents to Pojos (navigation models). Typically, a target activity will define a navigation model class, a pojo with annotated fields and will map the intents it receives to an instance of its model: 
 ```java
@@ -35,7 +35,7 @@ public void onCreate(Bundle savedInstanceState) {
 
 An activity can map the extras of the intent it receives, or a bundle like `savedInstanceState`.
 
-### Henson
+## Henson
 
 The second component of the library is used to create intents. Based on the navigation model, henson will create an intent builder for the described class (remember the name of the activity / service can be dedudced from the FQN of the model). It creates also some useful wrapper around them, see below.
 
@@ -63,7 +63,7 @@ Intent intent = Henson.gotoMyActivity(context)
 
 We consider the `Henson` class legacy and we suggest to use the `HensonNavigator` class instead, see below.
 
-### The HensonNavigator Class
+#### The HensonNavigator Class
 
 The `Henson` class is generated on a producer basis: it wraps all intent builders exposed by a module. On the other hand, the `HensonNavigator` is generated on a user basis: it wraps all the intent builder that a module can use.
 ```java
@@ -77,7 +77,7 @@ Intent intent = HensonNavigator.gotoMyActivity(context)
 The intent builders used by a module are detected automatically during the build, based on the dependencies a module uses, and the `HensonNavigator` is generated accordingly.
 
 
-### What's new in DH3 ?
+## What's new in DH3 ?
 
 Briefly:
 * DH3 fully supports modularization. It was the main motivation for the version 3, and it requested quite a few changes. We don't have a migration guide yet.
