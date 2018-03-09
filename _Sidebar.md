@@ -8,5 +8,5 @@
 
 ----
 
-[Obsolete - Dart & Henson v2](https://github.com/f2prateek/dart/wiki/Dart-&-Henson-v2-)
+[~Dart & Henson v2~ (deprecated)](https://github.com/f2prateek/dart/wiki/Dart-&-Henson-v2-)
 
