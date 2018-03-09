@@ -155,10 +155,9 @@ Now the module 1 can fully use DH3:
 
 ```groovy
 //module 1's build.gradle
-
 dependencies {
   //following line is for for module 1 only
-  api project('modulex-navigation') //expose your module navigation api here
+  api project('module1-navigation') //expose your module navigation api here
   implementation 'com.f2prateek.dart.migration:dart-annotations:3.Y.Z'
   implementation 'com.f2prateek.dart.migration:dart:3.Y.Z'
   implementation 'com.f2prateek.dart.migration:henson:3.Y.Z'
@@ -175,6 +174,34 @@ dependencies {
   annotationProcessor 'com.f2prateek.dart.migration:dart-processor:3.Y.Z'
   annotationProcessor 'com.f2prateek.dart.migration:henson-processor:3.Y.Z'
 }
-
 ```
 
+
+
+```groovy
+//module 2's build.gradle
+apply plugin: 'dart.henson-plugin'
+
+buildscript {
+  repostories {
+     jcenter()
+  }
+  dependencies {
+    classpath "com.f2prateek.dart:henson-plugin:X.Y.Z"
+  }
+}
+
+henson {
+  navigatorPackageName = "com.foo.module2"
+}
+
+dependencies {
+  implementation project('module1-navigation')
+  implementation 'com.f2prateek.dart.migration:dart-annotations:3.Y.Z'
+  implementation 'com.f2prateek.dart.migration:dart:3.Y.Z'
+  implementation 'com.f2prateek.dart.migration:henson:3.Y.Z'
+  annotationProcessor 'com.f2prateek.dart.migration:henson-processor:3.Y.Z'
+}
+```
+
+Module 2 can now use `com.foo.module2.HensonNavigator` to navigate to module1's activity.
