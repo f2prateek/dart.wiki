@@ -34,7 +34,7 @@ class MyActivity2 extends Activity {
 }
 ```
 
-### Step 2: use navigation models
+### Step 1: use navigation models
 
 To prepare for the migration, you should use models for the activities you want to modularize. I.E for all activities that will be accessed from a different module.
 
@@ -74,12 +74,12 @@ dependencies {
 
 With the 2.1 migration version of DH, you got the exact same api as DH2, but we used a different groupId for the artifact so that we can use simultaneously DH2 and DH3. Also note that DH2.1 supports modularization, but it doesn't support navigation cycles. You have to switch to DH3 for this. We highly recommend not to leave your app with DH2.1 for the long term: this artifact won't be maintained anymore.
 
-### Step 4: modularize !
+### Step 2: modularize !
 
-This is where your modularize your application and put the each activity above in a separate module.
+This is where your modularize your application and put M1 activity above in a separate module.
 Each module will be using DH2.1, you will need to say to henson to use 2 different package names to generate the henson class. Each module will have its own Henson class that other modules can use to navigate to them. 
 
-At this point, an activity and its navigation model are still in the same module.
+At this point, each activity and its navigation model are still in the same module.
 
 ```groovy
 //each build.gradle
@@ -104,15 +104,6 @@ android {
 ```
 
 ### Step 5: split the navigation API
-
-If necessary, you can keep a part of your activities using DH2 and some other using DH3. It's even possible to create hybrid navigation models that work for both DH2 and DH3. This is a common use case for base classes that are used by subclasses under different DH versions.
-
-The introduction of DH3 will require:
-* a change in the import of DH classes, DH3 uses the package `dart.*` to avoid conflicts
-* a separation of the navigation model and the activities. We will have 4 modules:
-  * module1: contains activity 1
-  * module1-navigation: contains the navigation model of activity 1, in the same package
-  * module2: contains activity 2 and the navigation model of activity 2, in the same package
 
 ```groovy
 //each main module's build.gradle
@@ -151,6 +142,12 @@ dependencies {
 
 ### Step 6: migrating to DH3
 
+If necessary, you can migrate your activities to DH3 one by one, or module by module. It's even possible to create hybrid navigation models that work for both DH2 and DH3. This is a common use case for base classes that are used by subclasses under different DH versions.
+
+The introduction of DH3 will require:
+* using the DH3 artifacts. They are in the groupID `com.f2prateek.dart.*:.*:3.Y.Z`
+* a change in the import of DH classes, DH3 uses the package `dart.*` to avoid conflicts
+
 Now the module 1 can fully use DH3:
 
 ```groovy
@@ -171,7 +168,6 @@ dependencies {
   implementation 'com.f2prateek.dart.migration:dart-annotations:3.Y.Z'
   implementation 'com.f2prateek.dart.migration:dart:3.Y.Z'
   implementation 'com.f2prateek.dart.migration:henson:3.Y.Z'
-  annotationProcessor 'com.f2prateek.dart.migration:dart-processor:3.Y.Z'
   annotationProcessor 'com.f2prateek.dart.migration:henson-processor:3.Y.Z'
 }
 ```
@@ -187,7 +183,7 @@ buildscript {
      jcenter()
   }
   dependencies {
-    classpath "com.f2prateek.dart:henson-plugin:X.Y.Z"
+    classpath "com.f2prateek.dart:henson-plugin:3.Y.Z"
   }
 }
 
@@ -197,6 +193,12 @@ henson {
 
 dependencies {
   implementation project('module1-navigation')
+  //module 2 still uses DH2 internally
+  implementation 'com.f2prateek.dart.migration:dart-annotations:2.Y.Z'
+  implementation 'com.f2prateek.dart.migration:dart:2.Y.Z'
+  implementation 'com.f2prateek.dart.migration:henson:2.Y.Z'
+  annotationProcessor 'com.f2prateek.dart.migration:henson-processor:2.Y.Z'
+  //module 2 now uses DH3 to navigate to module1
   implementation 'com.f2prateek.dart.migration:dart-annotations:3.Y.Z'
   implementation 'com.f2prateek.dart.migration:dart:3.Y.Z'
   implementation 'com.f2prateek.dart.migration:henson:3.Y.Z'
@@ -205,3 +207,9 @@ dependencies {
 ```
 
 Module 2 can now use `com.foo.module2.HensonNavigator` to navigate to module1's activity.
+
+## remove DH2
+
+If we want module 1 to navigate to module 2, we can simply externalize module 2 navigation api. In the case the navigation model of module 2 can be annotated:
+* either using only DH3 and module 2 can be converted to DH3
+* either using both DH2 and DH3 if required to migrate other activities inside module 2.
