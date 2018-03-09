@@ -58,7 +58,7 @@ class MyActivity2 extends Activity {
 }
 ```
 
-### Step 3: introducing DH2.1
+### Step 2: introducing DH2.1
 
 ```groovy
 //build.gradle
@@ -74,7 +74,7 @@ dependencies {
 
 With the 2.1 migration version of DH, you got the exact same api as DH2, but we used a different groupId for the artifact so that we can use simultaneously DH2 and DH3. Also note that DH2.1 supports modularization, but it doesn't support navigation cycles. You have to switch to DH3 for this. We highly recommend not to leave your app with DH2.1 for the long term: this artifact won't be maintained anymore.
 
-### Step 2: modularize !
+### Step 3: modularize !
 
 This is where your modularize your application and put M1 activity above in a separate module.
 Each module will be using DH2.1, you will need to say to henson to use 2 different package names to generate the henson class. Each module will have its own Henson class that other modules can use to navigate to them. 
@@ -103,7 +103,7 @@ android {
 }
 ```
 
-### Step 5: split the navigation API
+### Step 4: split the navigation API
 
 ```groovy
 //each main module's build.gradle
@@ -140,7 +140,7 @@ dependencies {
 
 ```
 
-### Step 6: migrating to DH3
+### Step 5: migrating to DH3
 
 If necessary, you can migrate your activities to DH3 one by one, or module by module. It's even possible to create hybrid navigation models that work for both DH2 and DH3. This is a common use case for base classes that are used by subclasses under different DH versions.
 
@@ -208,7 +208,7 @@ dependencies {
 
 Module 2 can now use `com.foo.module2.HensonNavigator` to navigate to module1's activity.
 
-## remove DH2
+## Final step: remove DH2
 
 If we want module 1 to navigate to module 2, we can simply externalize module 2 navigation api. In the case the navigation model of module 2 can be annotated:
 * either using only DH3 and module 2 can be converted to DH3
