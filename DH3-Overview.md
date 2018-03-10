@@ -78,6 +78,8 @@ class MyActivityChild extends MyActivity {
 }
 ```
 
+Note that it's the developer responsibility to initialize the navigation model. You can instantiate one directly or use your [favorite DI engine](https://github.com/stephanenicolas/toothpick#alternative-dependency-injection-di-engines-for-android) for this. Dart expects the navigation model to be non null when binding it.
+
 ```java
 //in the module-navigation module:
 @DartModel
@@ -90,3 +92,5 @@ class MyActivityChildNavigationModel extends MyActivityNavigationModel {
  @BindExtra @Nullable String t;
 }
 ```
+
+Also note that when an instance of a subclass will be created, and the call to bind is executed (in the base class's `onCreate()` method), the instance of the navigation model assigned to all annotated members along the hierarchy will be the same navigation model instance of the subclass of the navigation model hierarchy. In other words, the navigation model field of all super classes will point to the same navigation model object, the navigation model created in the sub class.
