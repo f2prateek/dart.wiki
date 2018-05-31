@@ -46,7 +46,7 @@ class MyActivity1 extends Activity {
 ```
 
 ```java
-class MyActivity1NavigationModel {
+class MyActivity1NavigationModel extends Activity{
   @InjectExtra String foo;
 }
 ```
