@@ -93,13 +93,15 @@ dependencies {
 }
 
 android {
-  javaCompileOptions {
-    annotationProcessorOptions {
-      arguments = [
-        'dart.henson.package': 'com.groupon.my_module_package_name',
-      ]
+    defaultConfig {
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = [
+                        'dart.henson.package': 'com.groupon.my_main_module_package_name',
+                ]
+            }
+        }
     }
-  }
 }
 ```
 
