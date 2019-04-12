@@ -117,13 +117,15 @@ dependencies {
   annotationProcessor 'com.f2prateek.dart.migration:henson-processor:2.1.Z'
 }
 android {
-  javaCompileOptions {
-    annotationProcessorOptions {
-      arguments = [
-        'dart.henson.package': 'com.groupon.my_main_module_package_name',
-      ]
+    defaultConfig {
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = [
+                        'dart.henson.package': 'com.groupon.my_main_module_package_name',
+                ]
+            }
+        }
     }
-  }
 }
 
 ```
